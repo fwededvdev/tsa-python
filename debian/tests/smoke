@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+python3 -c "import tsa_server; print('tsa_server', tsa_server.__version__)"
+tsa-server --help >/dev/null
+echo "smoke test OK"

@@ -1,0 +1,5 @@
+tsa-server (0.1.0) unstable; urgency=medium
+
+  * Initial release: RFC 3161 TSA service (freetsa.org compatible).
+
+ -- fwededvdev <fwededvdev@users.noreply.github.com>  Tue, 09 Dec 2026 12:00:00 +0000

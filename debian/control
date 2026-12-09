@@ -1,0 +1,32 @@
+Source: tsa-server
+Section: net
+Priority: optional
+Maintainer: fwededvdev <fwededvdev@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+ python3-asn1crypto,
+ python3-cryptography
+Standards-Version: 4.7.2
+Homepage: https://github.com/fwededvdev/python-tsa
+Rules-Requires-Root: no
+
+Package: tsa-server
+Architecture: all
+Depends:
+ python3,
+ python3-asn1crypto,
+ python3-cryptography,
+ ${misc:Depends},
+ ${python3:Depends}
+Description: RFC 3161 time-stamp authority (freetsa.org compatible)
+ python-tsa implements a Time-Stamp Authority per RFC 3161 with the same
+ HTTP wire protocol as freetsa.org (application/timestamp-query ->
+ application/timestamp-reply). It signs time-stamp tokens with a
+ certificate issued by your own CA (EKU id-kp-timeStamping) and works
+ with standard clients such as "openssl ts".
+ .
+ Ships a systemd service configured via /etc/default/tsa-server.

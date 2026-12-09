@@ -1,0 +1,8 @@
+# Konfiguration für tsa-server (systemd EnvironmentFile)
+TSA_CERT=/etc/tsa-server/tsa.crt
+TSA_KEY=/etc/tsa-server/tsa.key
+TSA_CHAIN=/etc/tsa-server/ca.crt
+TSA_SERIAL=/var/lib/tsa-server/serial
+TSA_HOST=0.0.0.0
+TSA_PORT=8080
+TSA_POLICY=1.3.6.1.4.1.99999.1.1

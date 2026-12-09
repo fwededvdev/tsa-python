@@ -1,0 +1,13 @@
+[Unit]
+Description=RFC 3161 Time-Stamp Authority (python-tsa, freetsa.org compatible)
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/tsa-server
+ExecStart=/usr/bin/tsa-server --cert ${TSA_CERT} --key ${TSA_KEY} --chain ${TSA_CHAIN} --serial-file ${TSA_SERIAL} --host ${TSA_HOST} --port ${TSA_PORT} --policy ${TSA_POLICY}
+StateDirectory=tsa-server
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
