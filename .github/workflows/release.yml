@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build (e.g. v0.1.0)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -11,17 +17,20 @@ permissions:
 jobs:
   debian-build:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Set package version from tag
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${TAG#v}"
           sed -i "1s/^tsa-server ([^)]*)/tsa-server (${VERSION})/" debian/changelog
           head -1 debian/changelog
 
       - name: Install build dependencies
         run: |
+          sudo grep -rl 'packages.microsoft.com' /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             debhelper dh-python pybuild-plugin-pyproject \
@@ -35,7 +44,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
           DEB=$(ls ../tsa-server_*.deb)
           gh release create "$TAG" \
             --title "$TAG" \
