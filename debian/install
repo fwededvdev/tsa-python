@@ -1,1 +1,1 @@
-tsa-server.default etc/default/tsa-server
+debian/tsa-server.default etc/default/tsa-server
